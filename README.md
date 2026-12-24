@@ -1,0 +1,25 @@
+# Eperson Bingo
+
+A small, client-only bingo card generator. The site runs on GitHub Pages and stores marked numbers in the browser.
+
+## Product decisions
+
+- Cards use 75 numbers in a 5×5 B-I-N-G-O grid. The center is free.
+- A normalized seed always creates the same card on every device. The app hashes the seed and uses a deterministic generator; it does not use `Math.random`.
+- Seed normalization trims edges, collapses repeated whitespace, and uppercases text.
+- Marks are saved in `localStorage`, keyed by normalized seed.
+- Players can switch seeds from the card screen.
+- The seed can identify a player, for example a name and year. There is no account, backend, or shared storage.
+
+## Development
+
+```sh
+npm install
+npm test
+npm run build
+npm run dev
+```
+
+## Architecture
+
+The domain modules normalize seeds, generate cards, toggle marks, and serialize local state. React components render the seed form and board. Tests cover deterministic generation and mark toggling.
