@@ -23,3 +23,7 @@ npm run dev
 ## Architecture
 
 The domain modules normalize seeds, generate cards, toggle marks, and serialize local state. React components render the seed form and board. Tests cover deterministic generation and mark toggling.
+
+## Deployment
+
+Every push to `main` runs the tests, builds `dist`, and publishes the site to GitHub Pages with the official Pages artifact and deployment actions.
