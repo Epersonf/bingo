@@ -1,0 +1,24 @@
+.draw-panel { display: grid; gap: 13px; margin-top: 16px; padding: 17px; border: 1px solid #456052; border-radius: 15px; background: #1c382e; }
+.draw-panel > header { display: flex; align-items: center; justify-content: space-between; }
+.draw-panel .eyebrow { margin: 0 0 5px; font-size: 9px; }
+.draw-panel h2 { margin: 0; font: 600 24px "Playfair Display", serif; }
+.draw-panel > header > strong { color: var(--gold); font-size: 14px; }
+.draw-panel .quantity-selector { margin: 0; }
+.draw-entry { display: grid; gap: 7px; }
+.draw-entry label { color: #e5e8df; font-size: 12px; font-weight: 600; }
+.draw-entry > div { display: flex; gap: 8px; }
+.draw-entry input { width: 100%; min-width: 0; border: 1px solid #51685c; border-radius: 10px; padding: 0 12px; background: #20382f; color: var(--cream); }
+.draw-entry .primary-button { width: auto; min-height: 46px; padding: 0 14px; }
+.draw-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(35px, 1fr)); gap: 5px; max-height: 220px; overflow: auto; padding: 2px; }
+.draw-number { min-height: 34px; border: 1px solid #476453; border-radius: 7px; background: #20382f; color: #e8eee5; font-size: 11px; }
+.draw-number.is-drawn { border-color: var(--gold); background: var(--gold); color: #1b332a; font-weight: 700; }
+.draw-summary, .draw-hint { margin: 0; color: #b8c5ba; font-size: 11px; line-height: 1.5; overflow-wrap: anywhere; }
+.draw-actions, .draw-confirm { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.draw-actions > button, .draw-confirm button { display: inline-flex; align-items: center; gap: 6px; min-height: 34px; padding: 0 10px; border: 1px solid #526b5b; border-radius: 8px; background: transparent; color: #d7e0d5; font-size: 11px; }
+.draw-actions button:disabled { opacity: .45; }
+.draw-confirm span { color: #d7e0d5; font-size: 11px; }
+.draw-confirm button:first-of-type { color: var(--gold); }
+.checker-source { display: grid; gap: 9px; padding: 12px; border: 1px solid #456052; border-radius: 10px; background: #1b352c; }
+.checker-source p { margin: 0; color: #c7d1c8; font-size: 12px; }
+.checker-source button { justify-self: start; padding: 8px 10px; border: 1px solid #526b5b; border-radius: 8px; background: transparent; color: var(--gold); font-size: 11px; }
+.checker-source textarea { width: 100%; min-height: 70px; border: 1px solid #51685c; border-radius: 9px; padding: 10px; background: #20382f; color: var(--cream); resize: vertical; }

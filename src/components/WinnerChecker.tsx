@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ArrowLeft, Camera } from "lucide-react";
 import { BingoBoard } from "./BingoBoard";
 import { QrReader } from "./QrReader";
@@ -8,6 +8,7 @@ import { extractCardLink } from "../domain/extractCardLink";
 import { generateBoard } from "../domain/generateBoard";
 import { normalizeSeed } from "../domain/normalizeSeed";
 import { parseCalledNumbers } from "../domain/parseCalledNumbers";
+import { readDraws } from "../domain/readDraws";
 import { toggleMark } from "../domain/toggleMark";
 
 type WinnerCheckerProps = { initialQuantity: number; onBack: () => void };
@@ -15,18 +16,29 @@ type WinnerCheckerProps = { initialQuantity: number; onBack: () => void };
 export function WinnerChecker({ initialQuantity, onBack }: WinnerCheckerProps) {
   const [seed, setSeed] = useState("");
   const [quantity, setQuantity] = useState(initialQuantity);
-  const [calledText, setCalledText] = useState("");
+  const [drawn, setDrawn] = useState(() => readDraws(initialQuantity));
+  const [manualText, setManualText] = useState("");
+  const [manualMode, setManualMode] = useState(false);
   const [scanning, setScanning] = useState(false);
   const normalizedSeed = normalizeSeed(seed);
-  const called = parseCalledNumbers(calledText, quantity);
+  useEffect(() => setDrawn(readDraws(quantity)), [quantity]);
+  const called = manualMode ? parseCalledNumbers(manualText, quantity) : drawn.filter((number) => number <= quantity);
   const board = normalizedSeed ? generateBoard(normalizedSeed, quantity) : null;
   const result = board ? checkWinner(board, called) : null;
-  const toggleCalled = (number: number) => setCalledText(toggleMark(called, number).join(", "));
+  const toggleCalled = (number: number) => {
+    setManualText(toggleMark(called, number).join(", "));
+    setManualMode(true);
+  };
   const acceptQr = (value: string) => {
     const card = extractCardLink(value, quantity);
     setSeed(card.seed);
     setQuantity(card.quantity);
+    setManualMode(false);
     setScanning(false);
+  };
+  const startManual = () => {
+    setManualText(called.join(", "));
+    setManualMode(true);
   };
 
   return (
@@ -45,9 +57,20 @@ export function WinnerChecker({ initialQuantity, onBack }: WinnerCheckerProps) {
         <input id="winner-seed" value={seed} onChange={(event) => setSeed(event.target.value)} placeholder="Ex.: Ana 2026" />
         <button className="checker-scan" type="button" onClick={() => setScanning(true)}><Camera size={16} /> Escanear QR do jogador</button>
         <QuantitySelector value={quantity} onChange={setQuantity} />
-        <label htmlFor="called-numbers">Números sorteados</label>
-        <textarea id="called-numbers" value={calledText} onChange={(event) => setCalledText(event.target.value)} placeholder="2, 5, 18…" />
-        <p>Separe por vírgula, espaço, ponto e vírgula ou quebra de linha.</p>
+        <section className="checker-source">
+          {manualMode ? (
+            <>
+              <p>Lista informada nesta conferência. Separe por vírgula, espaço ou quebra de linha.</p>
+              <textarea id="called-numbers" value={manualText} onChange={(event) => setManualText(event.target.value)} placeholder="2, 5, 18…" />
+              <button type="button" onClick={() => setManualMode(false)}>Usar lista do painel Sorteio</button>
+            </>
+          ) : (
+            <>
+              <p>Lista do painel Sorteio: {called.length} número(s){called.length > 0 ? ` — ${called.join(" · ")}` : " — nenhum registrado"}.</p>
+              <button type="button" onClick={startManual}>Informar números na hora</button>
+            </>
+          )}
+        </section>
       </form>
       {scanning && <QrReader onRead={acceptQr} onClose={() => setScanning(false)} />}
       {board && result ? (

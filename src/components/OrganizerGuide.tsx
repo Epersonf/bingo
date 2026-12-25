@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from "react";
 import { ArrowLeft, Copy, Plus, X } from "lucide-react";
 import { QRCodeSVG } from "qrcode.react";
+import { DrawPanel } from "./DrawPanel";
 import { createSeedUrl } from "../domain/createSeedUrl";
 import { normalizeSeed } from "../domain/normalizeSeed";
 import { QuantitySelector } from "./QuantitySelector";
@@ -13,6 +14,7 @@ export function OrganizerGuide({ initialQuantity, onBack }: OrganizerGuideProps)
   const [name, setName] = useState("");
   const [code, setCode] = useState(String(new Date().getFullYear()));
   const [quantity, setQuantity] = useState(initialQuantity);
+  const [drawQuantity, setDrawQuantity] = useState(initialQuantity);
   const [seeds, setSeeds] = useState<OrganizerSeed[]>([]);
   const [copied, setCopied] = useState("");
   const [checking, setChecking] = useState(false);
@@ -29,7 +31,7 @@ export function OrganizerGuide({ initialQuantity, onBack }: OrganizerGuideProps)
     setCopied(`${item.seed}:${item.quantity}`);
   };
 
-  if (checking) return <WinnerChecker initialQuantity={quantity} onBack={() => setChecking(false)} />;
+  if (checking) return <WinnerChecker initialQuantity={drawQuantity} onBack={() => setChecking(false)} />;
 
   return (
     <main className="organizer-screen">
@@ -47,6 +49,7 @@ export function OrganizerGuide({ initialQuantity, onBack }: OrganizerGuideProps)
         <article><b>02</b><div><h2>Compartilhe do seu jeito</h2><p>Envie seed e quantidade para digitar ou crie um QR individual aqui. O QR leva os dois dados.</p></div></article>
         <article><b>03</b><div><h2>Comecem a marcar</h2><p>Cada aparelho guarda suas próprias marcações. Não há contas, sincronização ou backend.</p></div></article>
       </section>
+      <DrawPanel quantity={drawQuantity} onQuantityChange={setDrawQuantity} />
       <button className="checker-open" type="button" onClick={() => setChecking(true)}>Conferir ganhador <span>→</span></button>
       <form className="organizer-form" onSubmit={addSeed}>
         <h2>Gerar QR por pessoa</h2>
