@@ -11,7 +11,7 @@ A small, client-only bingo card generator. The site runs on GitHub Pages and sto
 - Seed normalization trims edges, collapses repeated whitespace, and uppercases text.
 - Marks are saved in `localStorage`, keyed by normalized seed and quantity.
 - Players can switch seeds from the card screen.
-- Players can type a seed or scan a QR code. Organizers can create one QR link per person in the guide.
+- Players can type a seed or scan a QR code. Organizers can create one QR link per person or scan a player's QR in the winner checker.
 - The seed can identify a player, for example a name and year. There is no account, backend, or shared storage.
 
 ## Development
