@@ -22,3 +22,43 @@
 .checker-source p { margin: 0; color: #c7d1c8; font-size: 12px; }
 .checker-source button { justify-self: start; padding: 8px 10px; border: 1px solid #526b5b; border-radius: 8px; background: transparent; color: var(--gold); font-size: 11px; }
 .checker-source textarea { width: 100%; min-height: 70px; border: 1px solid #51685c; border-radius: 9px; padding: 10px; background: #20382f; color: var(--cream); resize: vertical; }
+.organizer-workspace { padding-top: 10px; }
+.organizer-heading { display: flex; align-items: end; justify-content: space-between; gap: 10px; margin: 8px 0 12px; }
+.organizer-heading .eyebrow { margin: 0 0 4px; font-size: 9px; }
+.organizer-heading h1 { font-size: clamp(30px, 8vw, 38px); line-height: 1; }
+.tutorial-button { min-height: 36px; padding: 0 11px; border: 1px solid #526b5b; border-radius: 9px; background: #20382f; color: var(--gold); font-size: 11px; }
+.organizer-tabs { display: grid; grid-template-columns: 1.25fr 1fr 1fr; gap: 4px; padding: 4px; border: 1px solid #3e594c; border-radius: 12px; background: #1b352c; }
+.organizer-tabs button { min-height: 38px; padding: 0 5px; border: 0; border-radius: 8px; background: transparent; color: #c4d0c5; font-size: 11px; font-weight: 600; }
+.organizer-tabs button[aria-selected="true"] { background: var(--gold); color: #1b332a; }
+.organizer-tabpanel { padding-top: 10px; outline: none; }
+.organizer-tabpanel .draw-panel, .organizer-tabpanel .organizer-form { margin: 0; padding: 13px; gap: 9px; }
+.organizer-tabpanel .organizer-form .quantity-selector { gap: 6px; margin: 0; }
+.organizer-tabpanel .organizer-form label { margin: 0; }
+.organizer-tabpanel .organizer-form input { height: 42px; }
+.organizer-tabpanel .organizer-form .primary-button { min-height: 44px; margin-top: 2px; }
+.organizer-tabpanel .organizer-note { margin-top: 8px; }
+.organizer-tabpanel .seed-cards { max-height: min(30dvh, 210px); margin-top: 8px; overflow: auto; }
+.checker-heading h2 { margin: 0; color: var(--cream); font: 600 22px "Playfair Display", serif; }
+.checker-heading p { margin: 4px 0 0; color: #b3c0b5; font-size: 11px; }
+.organizer-tabpanel .checker-form { gap: 7px; margin-top: 9px; padding: 12px; }
+.organizer-tabpanel .checker-form .quantity-selector { gap: 6px; margin: 0; }
+.organizer-tabpanel .checker-form input { padding: 9px 11px; }
+.organizer-tabpanel .winner-results { gap: 10px; margin-top: 11px; }
+.organizer-tabpanel .winner-results .bingo-board { gap: 6px; padding: 9px; }
+.organizer-tabpanel .winner-results .bingo-heading { height: 24px; font-size: 15px; }
+.organizer-tabpanel .winner-results .bingo-cell { font-size: clamp(13px, 4.3vw, 18px); }
+.organizer-tutorial { width: min(calc(100% - 32px), 480px); max-height: 82dvh; margin: auto; overflow: auto; padding: 18px; border: 1px solid #506b5b; border-radius: 16px; background: #1b352c; color: var(--cream); box-shadow: 0 20px 60px #0008; }
+.organizer-tutorial::backdrop { background: #071b15dd; backdrop-filter: blur(3px); }
+.organizer-tutorial header { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.organizer-tutorial .eyebrow { margin: 0 0 5px; }
+.organizer-tutorial h2 { margin: 0; font: 600 24px "Playfair Display", serif; }
+.organizer-tutorial header button { padding: 8px 10px; border: 1px solid #526b5b; border-radius: 8px; background: transparent; color: var(--gold); }
+.organizer-tutorial ol { display: grid; gap: 12px; margin: 17px 0; padding-left: 22px; color: #d5ded5; font-size: 13px; line-height: 1.5; }
+.organizer-tutorial li::marker { color: var(--gold); font-weight: 700; }
+.organizer-tutorial p { margin: 0; color: #b6c4b8; font-size: 12px; line-height: 1.5; }
+@media (max-height: 700px) and (max-width: 599px) {
+  .organizer-heading { margin: 4px 0 8px; }
+  .organizer-tabpanel { padding-top: 7px; }
+  .organizer-tabpanel .draw-panel, .organizer-tabpanel .organizer-form { gap: 7px; padding: 11px; }
+  .organizer-tabpanel .draw-grid { max-height: 175px; }
+}

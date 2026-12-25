@@ -17,9 +17,11 @@ The center cell is free and does not need to be marked. A line, column, or diago
 
 ## Organizer guide
 
+The organizer workspace has three tabs: **Jogadores / QR**, **Sorteio**, and **Conferir**. Use **Como funciona?** to open the short tutorial in a modal; the app stays on the current tab underneath it.
+
 ### Issue a seed or QR code
 
-1. Select **Sou organizador**.
+1. Select **Sou organizador**, then open **Jogadores / QR**.
 2. Choose the total number quantity. Presets are 75 and 90; **Outro valor** accepts an integer from 25 to 999,999.
 3. Enter the person's name and a year or unique code. For example, `Ana` and `2026` produce the seed `ANA 2026` after normalization.
 4. Select **Criar QR Code**. The QR encodes a link containing both `seed` and `n`, and the card appears on the same screen. Copy the link or let the player open the QR with their phone camera. The organizer's checker can scan this QR to import the seed and quantity.
@@ -29,13 +31,13 @@ Links can also set the quantity directly. For example, `https://epersonf.github.
 
 ### Record the draw
 
-The **Sorteio** panel keeps the organizer's called-number list. Select its quantity, then either enter a number and choose **Registrar**, or tap the number in the grid. The grid is shown for totals up to 300; larger totals can still be recorded in the number field. Duplicate and out-of-range entries are ignored.
+The **Sorteio** tab keeps the organizer's called-number list. Select its quantity, then either enter a number and choose **Registrar**, or tap the number in the grid. The grid is shown for totals up to 300; larger totals can still be recorded in the number field. Duplicate and out-of-range entries are ignored.
 
 The panel shows the numbers in draw order. **Desfazer último** removes the latest entry. **Limpar sorteio** asks for a second confirmation before removing the whole list. Lists are saved locally by quantity, so the 75-number and 90-number draws are separate.
 
 ### Check a winner
 
-Open **Conferir ganhador**, then enter the player's registered seed or scan their QR code. A QR link fills the seed and quantity. The checker immediately regenerates the card and uses the **Sorteio** list for that quantity. It highlights called numbers, reports any completed row, column, diagonal, or full card, and lists the card numbers still missing.
+Open the **Conferir** tab, then enter the player's registered seed or scan their QR code. A QR link fills the seed and quantity. The checker immediately regenerates the card and uses the **Sorteio** list for that quantity. It highlights called numbers, reports any completed row, column, diagonal, or full card, and lists the card numbers still missing.
 
 If the organizer did not record the draw in the panel, choose **Informar números na hora**. Paste numbers separated by commas, spaces, semicolons, or line breaks, or tap the card to toggle called numbers. Choose **Usar lista do painel Sorteio** to return to the saved draw.
 

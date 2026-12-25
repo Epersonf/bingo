@@ -8,7 +8,7 @@ The app is a Vite single-page app built with React and strict TypeScript. UI cod
 | --- | --- |
 | `src/main.tsx` | Mounts the React app. |
 | `src/App.tsx` | Reads URL parameters and coordinates player and organizer screens. |
-| `src/components/` | Seed entry, card cells and board, QR reader, quantity selector, organizer guide, draw panel, and winner checker. |
+| `src/components/` | Seed entry, card cells and board, QR reader, quantity selector, organizer tabs and tutorial modal, draw panel, and winner checker. |
 | `src/styles.css` and `src/components/organizer-panels.css` | Global and organizer/checker presentation. |
 | `src/domain/` | Seed normalization, URL parsing, card generation, draw and mark storage, and winner rules. |
 | `src/domain/*.test.ts` | Vitest tests for domain behavior. |

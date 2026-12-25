@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { ArrowLeft, Camera } from "lucide-react";
+import { Camera } from "lucide-react";
 import { BingoBoard } from "./BingoBoard";
 import { QrReader } from "./QrReader";
 import { QuantitySelector } from "./QuantitySelector";
@@ -11,9 +11,9 @@ import { parseCalledNumbers } from "../domain/parseCalledNumbers";
 import { readDraws } from "../domain/readDraws";
 import { toggleMark } from "../domain/toggleMark";
 
-type WinnerCheckerProps = { initialQuantity: number; onBack: () => void };
+type WinnerCheckerProps = { initialQuantity: number };
 
-export function WinnerChecker({ initialQuantity, onBack }: WinnerCheckerProps) {
+export function WinnerChecker({ initialQuantity }: WinnerCheckerProps) {
   const [seed, setSeed] = useState("");
   const [quantity, setQuantity] = useState(initialQuantity);
   const [drawn, setDrawn] = useState(() => readDraws(initialQuantity));
@@ -42,16 +42,8 @@ export function WinnerChecker({ initialQuantity, onBack }: WinnerCheckerProps) {
   };
 
   return (
-    <main className="organizer-screen winner-screen">
-      <header className="topbar">
-        <button className="text-button" onClick={onBack} type="button"><ArrowLeft size={16} /> Organizador</button>
-        <a className="wordmark" href="." aria-label="Eperson Bingo">eperson<span>.</span></a>
-      </header>
-      <section className="organizer-intro">
-        <p className="eyebrow">CONFERIR GANHADOR</p>
-        <h1>Quem <span>ganhou?</span></h1>
-        <p>Informe a seed e os números sorteados. Cole uma lista ou toque nos números da cartela.</p>
-      </section>
+    <section className="winner-checker">
+      <header className="checker-heading"><h2>Conferir ganhador</h2><p>Digite a seed cadastrada ou escaneie o QR do jogador.</p></header>
       <form className="checker-form" onSubmit={(event) => event.preventDefault()}>
         <label htmlFor="winner-seed">Seed cadastrada</label>
         <input id="winner-seed" value={seed} onChange={(event) => setSeed(event.target.value)} placeholder="Ex.: Ana 2026" />
@@ -89,6 +81,6 @@ export function WinnerChecker({ initialQuantity, onBack }: WinnerCheckerProps) {
           </section>
         </section>
       ) : <p className="checker-empty">Digite a seed cadastrada para gerar a cartela.</p>}
-    </main>
+    </section>
   );
 }

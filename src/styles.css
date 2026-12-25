@@ -70,17 +70,8 @@ h1 span { color: var(--gold); }
 .organizer-form .quantity-selector { margin-bottom: 7px; }
 .organizer-note { margin: 12px 2px 0; color: #aab7ac; font-size: 11px; }
 .organizer-link { display: flex; align-items: center; gap: 8px; margin-top: 26px; padding: 0; border: 0; background: transparent; color: #d3dccf; font-size: 13px; }
-.topbar-actions { display: flex; align-items: center; gap: 14px; }
-.organizer-screen { width: min(100%, 620px); min-height: 100vh; margin: 0 auto; padding: 18px 22px 40px; }
-.organizer-intro { padding: 8px 0 6px; }
-.organizer-intro .eyebrow { margin: 28px 0 10px; }
-.organizer-intro h1 { font-size: clamp(44px, 11vw, 62px); }
-.organizer-intro > p:last-child { max-width: 420px; margin: 16px 0 24px; color: #bbc7bd; font-size: 14px; line-height: 1.6; }
-.guide-steps { display: grid; gap: 1px; overflow: hidden; border: 1px solid #3e594c; border-radius: 14px; background: #3e594c; }
-.guide-steps article { display: flex; gap: 15px; padding: 16px; background: #1b352c; }
-.guide-steps b { color: var(--gold); font: 700 15px "Playfair Display", serif; }
-.guide-steps h2, .organizer-form h2 { margin: 0 0 5px; color: var(--cream); font-size: 14px; }
-.guide-steps p { margin: 0; color: #b3c0b5; font-size: 12px; line-height: 1.55; }
+.organizer-screen { width: min(100%, 620px); min-height: 100dvh; margin: 0 auto; padding: 14px 22px 18px; }
+.organizer-form h2 { margin: 0 0 5px; color: var(--cream); font-size: 14px; }
 .organizer-form { display: grid; gap: 9px; margin-top: 22px; padding: 18px; border: 1px solid #456052; border-radius: 15px; background: #1c382e; }
 .organizer-form h2 { margin-bottom: 4px; font: 600 20px "Playfair Display", serif; }
 .organizer-form label { margin-top: 5px; color: #d3dccf; font-size: 12px; font-weight: 600; }
@@ -101,7 +92,6 @@ h1 span { color: var(--gold); }
 .scan-dialog header button { display: grid; place-items: center; padding: 3px; border: 0; background: transparent; color: var(--cream); }
 .scan-video { display: block; width: 100%; min-height: 230px; border-radius: 10px; background: #091a14; object-fit: cover; }
 .scan-dialog p { margin: 12px 2px 2px; color: #c5d0c6; font-size: 12px; }
-.checker-open { display: flex; align-items: center; justify-content: space-between; width: 100%; margin-top: 14px; padding: 15px 16px; border: 1px solid #d7b45c; border-radius: 12px; background: #20382f; color: var(--gold); font-weight: 700; }
 .checker-form { display: grid; gap: 9px; margin-top: 16px; padding: 16px; border: 1px solid #456052; border-radius: 14px; background: #1c382e; }
 .checker-form label { margin-top: 3px; color: #e5e8df; font-size: 12px; font-weight: 600; }
 .checker-scan { display: inline-flex; align-items: center; justify-self: start; gap: 7px; padding: 9px 11px; border: 1px solid #51685c; border-radius: 9px; background: #20382f; color: var(--gold); font-size: 12px; }
@@ -135,8 +125,6 @@ h1 span { color: var(--gold); }
 }
 
 @media (max-width: 370px) {
-  .topbar-actions { gap: 8px; }
-  .topbar-actions .text-button { gap: 4px; font-size: 10px; }
   .seed-card { gap: 10px; }
   .seed-card > svg { width: 92px; height: 92px; }
 }
