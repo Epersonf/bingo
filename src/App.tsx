@@ -1,7 +1,9 @@
 import { useState } from "react";
 import { Check, RotateCcw, Shuffle } from "lucide-react";
 import { BingoBoard } from "./components/BingoBoard";
+import { OrganizerGuide } from "./components/OrganizerGuide";
 import { SeedForm } from "./components/SeedForm";
+import { extractSeed } from "./domain/extractSeed";
 import { generateBoard } from "./domain/generateBoard";
 import { normalizeSeed } from "./domain/normalizeSeed";
 import { readMarks } from "./domain/readMarks";
@@ -9,13 +11,18 @@ import { toggleMark } from "./domain/toggleMark";
 import { writeMarks } from "./domain/writeMarks";
 
 export default function App() {
-  const [seed, setSeed] = useState("");
-  const [marks, setMarks] = useState<number[]>([]);
+  const [seed, setSeed] = useState(() => extractSeed(new URLSearchParams(window.location.search).get("seed") ?? ""));
+  const [marks, setMarks] = useState<number[]>(() => {
+    const initialSeed = extractSeed(new URLSearchParams(window.location.search).get("seed") ?? "");
+    return initialSeed ? readMarks(initialSeed) : [];
+  });
   const [confirmClear, setConfirmClear] = useState(false);
   const [changeSeed, setChangeSeed] = useState(false);
+  const [organizer, setOrganizer] = useState(false);
 
+  if (organizer) return <OrganizerGuide onBack={() => setOrganizer(false)} />;
   if (!seed || changeSeed) {
-    return <SeedForm onSubmit={(value) => {
+    return <SeedForm initialSeed={seed} onOrganizer={() => setOrganizer(true)} onSubmit={(value) => {
       const normalized = normalizeSeed(value);
       setSeed(normalized);
       setMarks(readMarks(normalized));
@@ -40,9 +47,10 @@ export default function App() {
     <main className="card-screen">
       <header className="topbar">
         <a className="wordmark" href="." aria-label="Eperson Bingo">eperson<span>.</span></a>
-        <button className="text-button" onClick={() => setChangeSeed(true)} type="button">
-          <Shuffle size={16} /> Trocar seed
-        </button>
+        <div className="topbar-actions">
+          <button className="text-button" onClick={() => setChangeSeed(true)} type="button"><Shuffle size={16} /> Trocar seed</button>
+          <button className="text-button" onClick={() => setOrganizer(true)} type="button">Organizador</button>
+        </div>
       </header>
       <section className="card-intro">
         <p className="eyebrow">SUA CARTELA</p>
