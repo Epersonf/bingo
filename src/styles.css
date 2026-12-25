@@ -101,6 +101,22 @@ h1 span { color: var(--gold); }
 .scan-dialog header button { display: grid; place-items: center; padding: 3px; border: 0; background: transparent; color: var(--cream); }
 .scan-video { display: block; width: 100%; min-height: 230px; border-radius: 10px; background: #091a14; object-fit: cover; }
 .scan-dialog p { margin: 12px 2px 2px; color: #c5d0c6; font-size: 12px; }
+.checker-open { display: flex; align-items: center; justify-content: space-between; width: 100%; margin-top: 14px; padding: 15px 16px; border: 1px solid #d7b45c; border-radius: 12px; background: #20382f; color: var(--gold); font-weight: 700; }
+.checker-form { display: grid; gap: 9px; margin-top: 16px; padding: 16px; border: 1px solid #456052; border-radius: 14px; background: #1c382e; }
+.checker-form label { margin-top: 3px; color: #e5e8df; font-size: 12px; font-weight: 600; }
+.checker-form input, .checker-form textarea { width: 100%; border: 1px solid #51685c; border-radius: 10px; padding: 11px 12px; background: #20382f; color: var(--cream); }
+.checker-form textarea { min-height: 76px; resize: vertical; }
+.checker-form > p { margin: 0; color: #aab7ac; font-size: 11px; }
+.winner-results { display: grid; gap: 14px; margin-top: 18px; }
+.winner-status { display: grid; gap: 4px; padding: 14px; border: 1px solid #526759; border-radius: 12px; background: #20382f; }
+.winner-status.won { border-color: var(--gold); background: #3e482e; }
+.winner-status strong { color: var(--gold); font: 700 20px "Playfair Display", serif; }
+.winner-status span, .winner-status p { margin: 0; color: #d7dfd5; font-size: 12px; line-height: 1.5; }
+.missing-area h2 { margin: 3px 0 9px; font-size: 14px; }
+.missing-area > p { color: #c4d0c5; font-size: 12px; }
+.missing-numbers { display: flex; flex-wrap: wrap; gap: 6px; }
+.missing-numbers span { display: grid; place-items: center; min-width: 34px; height: 32px; padding: 0 7px; border: 1px solid #476453; border-radius: 8px; background: #20382f; color: #e7ede4; font-size: 12px; }
+.checker-empty { margin: 18px 2px; color: #b3c0b5; font-size: 13px; }
 
 @media (min-width: 600px) {
   .seed-screen, .card-screen, .organizer-screen { padding-right: 32px; padding-left: 32px; }

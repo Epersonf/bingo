@@ -4,6 +4,7 @@ import { QRCodeSVG } from "qrcode.react";
 import { createSeedUrl } from "../domain/createSeedUrl";
 import { normalizeSeed } from "../domain/normalizeSeed";
 import { QuantitySelector } from "./QuantitySelector";
+import { WinnerChecker } from "./WinnerChecker";
 
 type OrganizerSeed = { seed: string; quantity: number };
 type OrganizerGuideProps = { initialQuantity: number; onBack: () => void };
@@ -14,6 +15,7 @@ export function OrganizerGuide({ initialQuantity, onBack }: OrganizerGuideProps)
   const [quantity, setQuantity] = useState(initialQuantity);
   const [seeds, setSeeds] = useState<OrganizerSeed[]>([]);
   const [copied, setCopied] = useState("");
+  const [checking, setChecking] = useState(false);
   const seed = normalizeSeed(`${name} ${code}`);
 
   const addSeed = (event: FormEvent<HTMLFormElement>) => {
@@ -26,6 +28,8 @@ export function OrganizerGuide({ initialQuantity, onBack }: OrganizerGuideProps)
     await navigator.clipboard.writeText(createSeedUrl(item.seed, item.quantity, window.location.href));
     setCopied(`${item.seed}:${item.quantity}`);
   };
+
+  if (checking) return <WinnerChecker initialQuantity={quantity} onBack={() => setChecking(false)} />;
 
   return (
     <main className="organizer-screen">
@@ -43,6 +47,7 @@ export function OrganizerGuide({ initialQuantity, onBack }: OrganizerGuideProps)
         <article><b>02</b><div><h2>Compartilhe do seu jeito</h2><p>Envie seed e quantidade para digitar ou crie um QR individual aqui. O QR leva os dois dados.</p></div></article>
         <article><b>03</b><div><h2>Comecem a marcar</h2><p>Cada aparelho guarda suas próprias marcações. Não há contas, sincronização ou backend.</p></div></article>
       </section>
+      <button className="checker-open" type="button" onClick={() => setChecking(true)}>Conferir ganhador <span>→</span></button>
       <form className="organizer-form" onSubmit={addSeed}>
         <h2>Gerar QR por pessoa</h2>
         <QuantitySelector value={quantity} onChange={setQuantity} />

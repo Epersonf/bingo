@@ -25,7 +25,7 @@ npm run dev
 
 ## Architecture
 
-The domain modules normalize seeds, generate cards, toggle marks, and serialize local state. React components render the seed form and board. Tests cover deterministic generation and mark toggling.
+The domain modules normalize seeds, generate cards, toggle marks, and check winners. React components render the seed form, board, organizer guide, and checker. Tests cover deterministic generation, quantity handling, mark keys, and win patterns.
 
 ## Deployment
 
