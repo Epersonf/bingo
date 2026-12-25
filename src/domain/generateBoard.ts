@@ -2,13 +2,16 @@ import { hashSeed } from "./hashSeed";
 import { normalizeSeed } from "./normalizeSeed";
 import type { BingoBoard, BingoCell } from "./types";
 
-export function generateBoard(seed: string): BingoBoard {
+export function generateBoard(seed: string, quantity: number): BingoBoard {
+  if (!Number.isInteger(quantity) || quantity < 25) throw new RangeError("Quantity must be at least 25");
   const normalized = normalizeSeed(seed);
   const columns: number[][] = [];
 
   for (let column = 0; column < 5; column += 1) {
-    const start = column * 15 + 1;
-    const stateSeed = hashSeed(`${normalized}:${column}`);
+    const start = Math.floor((column * quantity) / 5) + 1;
+    const end = Math.floor(((column + 1) * quantity) / 5);
+    const key = quantity === 75 ? `${normalized}:${column}` : `${normalized}:${quantity}:${column}`;
+    const stateSeed = hashSeed(key);
     let state = stateSeed || 1;
     const numbers: number[] = [];
 
@@ -16,7 +19,7 @@ export function generateBoard(seed: string): BingoBoard {
       state ^= state << 13;
       state ^= state >>> 17;
       state ^= state << 5;
-      const candidate = start + ((state >>> 0) % 15);
+      const candidate = start + ((state >>> 0) % (end - start + 1));
       if (!numbers.includes(candidate)) numbers.push(candidate);
     }
     columns.push(numbers.sort((left, right) => left - right));

@@ -3,43 +3,56 @@ import { Check, RotateCcw, Shuffle } from "lucide-react";
 import { BingoBoard } from "./components/BingoBoard";
 import { OrganizerGuide } from "./components/OrganizerGuide";
 import { SeedForm } from "./components/SeedForm";
+import { createSeedUrl } from "./domain/createSeedUrl";
 import { extractSeed } from "./domain/extractSeed";
 import { generateBoard } from "./domain/generateBoard";
+import { readQuantity } from "./domain/readQuantity";
+import { MAX_NUMBER_COUNT, MIN_NUMBER_COUNT } from "./domain/quantityBounds";
 import { normalizeSeed } from "./domain/normalizeSeed";
 import { readMarks } from "./domain/readMarks";
 import { toggleMark } from "./domain/toggleMark";
 import { writeMarks } from "./domain/writeMarks";
 
 export default function App() {
-  const [seed, setSeed] = useState(() => extractSeed(new URLSearchParams(window.location.search).get("seed") ?? ""));
+  const params = new URLSearchParams(window.location.search);
+  const quantityParam = params.get("n");
+  const parsedQuantity = Number(quantityParam);
+  const explicitQuantity = quantityParam !== null && Number.isInteger(parsedQuantity)
+    && parsedQuantity >= MIN_NUMBER_COUNT && parsedQuantity <= MAX_NUMBER_COUNT;
+  const [seed, setSeed] = useState(() => extractSeed(params.get("seed") ?? ""));
+  const [quantity, setQuantity] = useState(() => readQuantity(params.get("n")));
+  const [hasQuantityQuery, setHasQuantityQuery] = useState(explicitQuantity);
   const [marks, setMarks] = useState<number[]>(() => {
-    const initialSeed = extractSeed(new URLSearchParams(window.location.search).get("seed") ?? "");
-    return initialSeed ? readMarks(initialSeed) : [];
+    const initialSeed = extractSeed(params.get("seed") ?? "");
+    return initialSeed ? readMarks(initialSeed, readQuantity(params.get("n"))) : [];
   });
   const [confirmClear, setConfirmClear] = useState(false);
   const [changeSeed, setChangeSeed] = useState(false);
   const [organizer, setOrganizer] = useState(false);
 
-  if (organizer) return <OrganizerGuide onBack={() => setOrganizer(false)} />;
-  if (!seed || changeSeed) {
-    return <SeedForm initialSeed={seed} onOrganizer={() => setOrganizer(true)} onSubmit={(value) => {
+  if (organizer) return <OrganizerGuide initialQuantity={quantity} onBack={() => setOrganizer(false)} />;
+  if (!seed || changeSeed || !hasQuantityQuery) {
+    return <SeedForm initialSeed={seed} initialQuantity={quantity} onOrganizer={() => setOrganizer(true)} onSubmit={(value, nextQuantity) => {
       const normalized = normalizeSeed(value);
       setSeed(normalized);
-      setMarks(readMarks(normalized));
+      setQuantity(nextQuantity);
+      setHasQuantityQuery(true);
+      setMarks(readMarks(normalized, nextQuantity));
+      window.history.replaceState({}, "", createSeedUrl(normalized, nextQuantity, window.location.href));
       setConfirmClear(false);
       setChangeSeed(false);
     }} />;
   }
 
-  const board = generateBoard(seed);
+  const board = generateBoard(seed, quantity);
   const handleToggle = (number: number) => {
     const nextMarks = toggleMark(marks, number);
     setMarks(nextMarks);
-    writeMarks(seed, nextMarks);
+    writeMarks(seed, quantity, nextMarks);
   };
   const clearMarks = () => {
     setMarks([]);
-    writeMarks(seed, []);
+    writeMarks(seed, quantity, []);
     setConfirmClear(false);
   };
 
@@ -72,7 +85,7 @@ export default function App() {
           </button>
         )}
       </section>
-      <footer className="card-footer">75 números <span>·</span> Centro livre <span>·</span> Só sua seed</footer>
+      <footer className="card-footer">{quantity} números <span>·</span> Centro livre <span>·</span> Seed e quantidade</footer>
     </main>
   );
 }

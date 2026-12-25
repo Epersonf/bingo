@@ -5,9 +5,11 @@ A small, client-only bingo card generator. The site runs on GitHub Pages and sto
 ## Product decisions
 
 - Cards use 75 numbers in a 5×5 B-I-N-G-O grid. The center is free.
+- The total range can be set with `?n=` or chosen as 75, 90, or a custom value from 25 to 999,999. The 1…n range is split across the five columns.
 - A normalized seed always creates the same card on every device. The app hashes the seed and uses a deterministic generator; it does not use `Math.random`.
+- The same seed and quantity always create the same card.
 - Seed normalization trims edges, collapses repeated whitespace, and uppercases text.
-- Marks are saved in `localStorage`, keyed by normalized seed.
+- Marks are saved in `localStorage`, keyed by normalized seed and quantity.
 - Players can switch seeds from the card screen.
 - Players can type a seed or scan a QR code. Organizers can create one QR link per person in the guide.
 - The seed can identify a player, for example a name and year. There is no account, backend, or shared storage.
